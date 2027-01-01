@@ -36,7 +36,7 @@ All game cards render live, theme-aware previews using each game's own `CustomPa
 - **Consistent `Blinker` typography** across the entire app, including `TabBarThemeData` for tool tabs, all Material text slots, and tabular numeric readouts via `AppTypography.mono`
 - **4-tab navigation** via `go_router`: Home, Tools, Games, and Settings
 - **Recent items** tracking on the Home screen (up to 3 recent tools and 3 recent games separately, with tool title colors matching the Tools screen)
-- **Settings** includes Coming soon dialogs for **QuibSpace Pro**, **Support and Community**, and **About**, plus a **Website** link (`https://quibspace.free.nf/`)
+- **Settings** includes Coming soon dialogs for **QuibSpace Pro**, **Support and Community**, and **About**, plus a **Website** link (`https://quibspace.clasenbiz.com/`, temporary)
 - **Local-first storage** with Drift (`quibspace_db` tables: `Users`, `Tasqs`, `TasqItems`, `CalQNotes`, `GameSaves`)
 - **Google Sign-In & Cloud Sync** (`/account`, merged with Data & Storage) powered by the companion Laravel API
 - **Light, dark, and system themes** (`/preferences`)
@@ -65,7 +65,7 @@ quibspace/
 │   ├── .dockerignore            # Excludes secrets, vendor, archives & logs from Docker image
 │   ├── Dockerfile               # Production PHP 8.4 + Apache image for Render
 │   └── database/
-│       └── infinityfree_schema.sql # phpMyAdmin MySQL/MariaDB import script
+│       └── infinityfree_schema.sql # TiDB Cloud / MySQL 8.0+ / MariaDB import script
 ├── lib/
 │   ├── core/                    # Constants, routes, theme, AI engine, ad services, debug-only error logger, shared widgets
 │   ├── data/                    # Drift DB, tables, repositories, providers, remote sync/auth

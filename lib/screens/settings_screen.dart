@@ -7,7 +7,7 @@ import 'package:quibspace/core/utils/app_error_logger.dart';
 import 'package:quibspace/core/utils/context_extensions.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const String _websiteUrl = 'https://quibspace.free.nf/';
+const String _websiteUrl = 'https://quibspace.clasenbiz.com/';
 
 Future<void> _showComingSoonDialog(BuildContext context, {String? title}) {
   return showDialog<void>(
@@ -107,7 +107,7 @@ class SettingsScreen extends StatelessWidget {
         _SettingsTile(
           icon: Icons.language_rounded,
           title: 'Website',
-          subtitle: 'quibspace.free.nf',
+          subtitle: 'quibspace.clasenbiz.com (temporary)',
           onTap: () => _openWebsite(context),
         ),
         _SettingsTile(

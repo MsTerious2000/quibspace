@@ -1,0 +1,9 @@
+FREE
++ Minesweeper
++ Pacman
++ Snake
++ Solitare
++ Tic-Tac-Toe
+
+PRO
++

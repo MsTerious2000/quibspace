@@ -1,0 +1,11 @@
++ CalQNote      : Calculator + Notepad
++ FreQuency     : Tuner / Metronome
++ ForeQast      : Weather Tool
++ LoQate        : Map Tool
++ LuQ           : Randomizer (Coin Flip, Dice Roll, Wheel Spin, Random Number)
++ Qolor         : Color picker (HEX, RGB, HSV, HSL, OKLCH)
++ Qonnection    : Internet Speed Tester
++ Qompass       : Compass Tool
++ Qonvert       : Unit & Currency Converter
++ SQan          : QR & Barcode Scanner/Generator
++ TasQ          : To-Do List

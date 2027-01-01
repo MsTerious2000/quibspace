@@ -1,0 +1,53 @@
+{
+  "[dart]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnType": true,
+    "editor.selectionHighlight": false,
+    "editor.tabCompletion": "onlySnippets",
+    "editor.wordBasedSuggestions": "off"
+  },
+  "dart.analysisExcludedFolders": [
+    "backend",
+    "build",
+    "android",
+    "ios",
+    "web",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "intelephense.environment.phpVersion": "8.3.0",
+  "intelephense.files.exclude": [
+    "**/lib/**",
+    "**/test/**",
+    "**/build/**",
+    "**/assets/**",
+    "**/android/**",
+    "**/ios/**",
+    "**/web/**",
+    "**/windows/**",
+    "**/macos/**",
+    "**/linux/**",
+    "**/backend/node_modules/**",
+    "**/backend/storage/**"
+  ],
+  "tailwindCSS.experimental.configFile": "backend/resources/css/app.css",
+  "files.associations": {
+    "assets/app.env": "dotenv",
+    "backend/.env*": "dotenv"
+  },
+  "search.exclude": {
+    "**/.dart_tool": true,
+    "**/build": true,
+    "**/assets/bible": true,
+    "**/backend/vendor": true,
+    "**/backend/node_modules": true
+  },
+  "files.watcherExclude": {
+    "**/.dart_tool/**": true,
+    "**/build/**": true,
+    "**/assets/bible/**": true,
+    "**/backend/vendor/**": true,
+    "**/backend/node_modules/**": true
+  }
+}

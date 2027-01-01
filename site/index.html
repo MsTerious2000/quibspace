@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuibSpace — Tools &amp; Games</title>
+  <meta name="description"
+    content="QuibSpace brings everyday tools and classic casual games together in one simple, clutter-free app." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Light theme (matches lib/core/theme/app_colors.dart) */
+      --primary: #087F8C;
+      --on-primary: #FFFFFF;
+      --primary-container: #C8F3F7;
+      --secondary: #4F767C;
+      --tertiary: #00A9C2;
+      --bg: #F4FAFB;
+      --fg: #15343A;
+      --fg-muted: #557078;
+      --surface: #FFFFFF;
+      --surface-elevated: #F8FCFC;
+      --border: #A7CDD3;
+      --q-accent: #087F8C;
+      --shadow: 0 10px 30px rgba(8, 127, 140, 0.08);
+      --radius: 18px;
+      --font-sans: 'Blinker', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      /* Dark theme (matches lib/core/theme/app_colors.dart) */
+      --primary: #18D8F0;
+      --on-primary: #06252B;
+      --primary-container: #174F58;
+      --secondary: #63E3F2;
+      --tertiary: #70F5C2;
+      --bg: #071013;
+      --fg: #EAF8FA;
+      --fg-muted: #A9C3C7;
+      --surface: #102126;
+      --surface-elevated: #183238;
+      --border: #2A6D78;
+      --q-accent: #18D8F0;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1040px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--fg-muted);
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+    }
+
+    .nav-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-download:hover {
+      opacity: 0.9;
+    }
+
+    .nav-download:active {
+      transform: scale(0.97);
+    }
+
+    .nav-download svg,
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.25rem;
+      text-align: center;
+    }
+
+    .hero-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-logo {
+      width: 128px;
+      height: 128px;
+      display: block;
+      transform-origin: 85% 88%;
+    }
+
+    .hero-logo.hammer-hit {
+      animation: hammer-strike 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes hammer-strike {
+      0% {
+        transform: rotate(45deg);
+      }
+
+      44% {
+        transform: rotate(0deg);
+      }
+
+      62% {
+        transform: rotate(6deg);
+      }
+
+      82% {
+        transform: rotate(-1.2deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--fg);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    html[data-theme="dark"] .eyebrow {
+      color: var(--primary);
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-letter {
+      color: var(--q-accent);
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 1.9rem;
+      color: var(--fg-muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      padding: 2.75rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 3vw, 1.95rem);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-header p {
+      color: var(--fg-muted);
+      font-size: 1.02rem;
+      max-width: 600px;
+    }
+
+    /* Grid & Tool Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.25rem 1.3rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .card p {
+      color: var(--fg-muted);
+      font-size: 0.96rem;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Game Cards with Live Canvas Paintings */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .game-preview {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+      background: var(--bg);
+    }
+
+    .game-info {
+      padding: 1rem 1.15rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .game-info h3 {
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .game-info p {
+      color: var(--fg-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Highlights strip */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .highlight-box {
+      padding: 1.1rem 1.2rem;
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+      border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .highlight-box span {
+      color: var(--fg-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.55rem;
+    }
+
+    .contact-copy h2 {
+      font-size: 1.55rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-copy p {
+      color: var(--fg-muted);
+      max-width: 500px;
+      margin-inline: auto;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 1.35rem;
+      margin-top: 0.45rem;
+    }
+
+    .contact-actions a,
+    .contact-actions a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: transparent;
+      border: none;
+      padding: 0.2rem 0;
+      border-radius: 0;
+      color: var(--primary);
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .contact-actions a:hover,
+    .contact-actions a.btn:hover {
+      background: transparent;
+      opacity: 0.85;
+      border-bottom-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+      text-align: center;
+      color: var(--fg-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+    }
+
+    .footer-links a {
+      color: var(--fg-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 3.25rem 0 2.5rem;
+      }
+
+      .contact-card {
+        padding: 1.45rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-logo.hammer-hit {
+        animation: none;
+      }
+
+      .card,
+      .game-card,
+      .btn,
+      .theme-toggle,
+      body {
+        transition: none;
+      }
+    }
+    .contact-logo {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .scroll-top {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 30;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .scroll-top:active {
+      transform: scale(0.95);
+    }
+
+    .scroll-top svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="QuibSpace home">
+        <svg viewBox="-20.0 28.0 902.4 902.4" aria-hidden="true">
+          <g>
+            <path fill="#087F8C"
+              d="M489.37 503.43L455.43 537.37L451.21 542.03L448.36 545.78L445.00 551.08L442.18 556.69L439.92 562.55L439.00 565.56L437.92 570.14L437.17 574.79L436.86 577.92L436.69 582.63L436.76 585.77L437.17 590.46L437.63 593.57L438.60 598.18L439.44 601.21L440.43 604.19L442.18 608.56L443.52 611.40L445.79 615.53L448.36 619.48L450.23 622.00L453.27 625.61L455.43 627.88L676.05 848.50L679.50 851.71L683.18 854.65L688.40 858.14L692.53 860.41L696.81 862.37L701.23 864.01L705.75 865.33L711.91 866.55L718.16 867.17L722.87 867.23L727.58 866.94L732.25 866.30L738.37 864.93L742.86 863.50L747.24 861.75L751.47 859.69L755.54 857.32L760.68 853.70L764.28 850.67L766.56 848.50L800.50 814.56L803.71 811.11L807.57 806.16L810.93 800.85L813.10 796.67L815.50 790.86L816.93 786.37L817.69 783.33L818.30 780.25L818.94 775.58L819.23 770.87L819.17 766.16L818.76 761.47L818.30 758.36L817.69 755.28L816.49 750.73L815.50 747.74L813.75 743.37L812.41 740.53L810.14 736.40L807.57 732.45L805.70 729.93L803.71 727.50L800.50 724.05L579.88 503.43L576.43 500.22L571.48 496.36L566.17 493.00L561.99 490.83L557.66 488.97L551.70 487.00L545.57 485.63L540.90 484.99L534.63 484.69L529.92 484.86L525.24 485.38L519.08 486.60L513.07 488.43L507.26 490.83L503.08 493.00L497.78 496.36L492.82 500.22Z" />
+          </g>
+          <g>
+            <path fill="#63E3F2" d="M533.21 705.66L558.67 731.12L652.01 575.56L626.55 550.10Z" />
+            <path fill="#63E3F2" d="M584.12 756.58L609.58 782.03L702.92 626.47L677.46 601.01Z" />
+            <path fill="#63E3F2" d="M635.04 807.49L660.49 832.94L753.83 677.38L728.37 651.92Z" />
+          </g>
+          <g>
+            <path stroke="#63E3F2" stroke-width="26" stroke-linejoin="round" fill="#00A9C2"
+              d="M237.68 404.40L233.97 407.85L231.35 410.00L228.64 412.03L224.39 414.81L219.96 417.27L216.91 418.74L212.21 420.65L209.00 421.73L202.45 423.43L195.77 424.49L190.71 424.85L179.51 425.14L174.43 425.62L169.37 426.35L164.36 427.33L158.58 428.77L153.70 430.28L148.90 432.02L144.20 433.99L139.59 436.19L135.85 438.19L131.46 440.80L127.20 443.62L123.09 446.64L119.13 449.86L115.33 453.27L73.75 494.79L69.79 498.96L65.41 504.17L61.86 508.96L58.15 514.65L55.22 519.84L52.94 524.41L51.22 528.29L48.52 535.46L46.15 543.63L45.22 547.78L44.33 552.80L43.39 561.26L43.16 566.36L43.16 570.61L43.68 579.11L44.74 586.69L46.36 594.17L48.25 600.70L50.26 606.31L53.31 613.34L56.86 620.12L60.43 625.90L63.86 630.78L68.67 636.74L73.75 642.18L223.35 791.78L228.79 796.86L232.72 800.11L236.81 803.17L241.04 806.02L246.15 809.09L250.67 811.48L256.85 814.31L262.41 816.45L267.26 818.03L272.19 819.37L278.84 820.78L283.88 821.55L289.82 822.14L296.61 822.39L301.71 822.28L306.81 821.93L311.87 821.32L317.75 820.30L324.36 818.73L330.07 817.00L336.44 814.63L341.89 812.22L347.92 809.09L353.04 806.02L358.64 802.18L364.64 797.42L370.42 792.08L410.33 752.18L413.98 748.31L417.30 744.44L421.41 739.03L424.27 734.79L426.91 730.43L429.34 725.93L431.54 721.33L433.82 715.82L435.52 711.01L436.98 706.12L438.20 701.16L439.17 696.15L439.90 691.10L440.38 686.02L440.61 680.92L440.59 675.81L439.83 664.68L439.75 661.25L440.08 654.39L440.78 649.28L442.28 642.58L444.44 636.06L447.22 629.78L450.61 623.80L452.52 620.94L455.64 616.84L460.25 611.75L564.98 507.05L568.84 503.64L571.55 501.52L575.80 498.61L578.75 496.84L581.78 495.22L586.46 493.07L591.29 491.28L596.24 489.84L602.98 488.50L609.81 487.83L616.68 487.83L625.26 488.49L631.22 488.63L638.87 488.32L646.48 487.44L650.66 486.72L655.65 485.62L663.01 483.52L670.19 480.88L677.17 477.72L682.43 474.91L688.93 470.87L694.44 466.89L700.31 461.98L704.48 458.02L746.01 416.44L749.42 412.64L753.67 407.33L756.62 403.17L759.81 398.14L763.09 392.18L765.29 387.58L767.26 382.87L769.27 377.25L770.73 372.36L772.30 365.75L773.32 359.87L773.93 354.81L774.34 348.02L774.34 342.06L774.07 336.96L773.32 330.21L771.95 322.67L770.03 315.26L767.57 308.01L764.59 300.96L761.09 294.15L757.10 287.62L752.64 281.40L748.86 276.79L743.78 271.35L594.18 121.75L590.01 117.79L586.13 114.47L580.72 110.36L575.76 107.04L571.37 104.44L566.86 102.05L560.68 99.22L555.12 97.07L550.26 95.49L543.69 93.76L538.69 92.74L533.64 91.97L527.71 91.39L522.61 91.16L515.81 91.24L510.72 91.60L505.65 92.20L500.62 93.05L494.80 94.36L488.27 96.25L482.66 98.26L476.41 100.94L471.08 103.62L465.21 107.04L460.25 110.36L454.18 115.02L448.47 120.11L407.50 161.04L401.86 167.13L398.64 171.09L395.62 175.20L392.80 179.46L390.61 183.10L386.69 190.66L384.64 195.33L382.83 200.10L381.25 204.95L379.90 209.88L378.81 214.86L378.08 219.05L377.14 227.51L376.65 242.09L376.04 247.12L375.07 252.10L373.21 258.61L370.74 264.91L367.66 270.94L364.03 276.64L360.94 280.67L356.40 285.68Z" />
+          </g>
+          <g>
+            <path fill="#FFFFFF"
+              d="M223.49 593.94L181.07 636.37L180.33 637.28L179.77 638.31L179.43 639.44L179.32 640.61L179.43 641.78L179.77 642.91L180.33 643.94L181.07 644.85L217.84 681.62L218.75 682.37L219.79 682.92L221.50 683.35L223.26 683.26L224.91 682.67L225.89 682.02L268.76 639.21L311.18 681.62L312.09 682.37L313.13 682.92L314.25 683.26L315.42 683.38L316.59 683.26L317.72 682.92L318.76 682.37L319.67 681.62L356.44 644.85L357.18 643.94L357.74 642.91L358.16 641.20L358.16 640.02L357.74 638.31L356.83 636.80L314.02 593.94L356.44 551.51L357.18 550.61L357.74 549.57L358.08 548.44L358.19 547.27L358.08 546.10L357.74 544.98L357.18 543.94L356.44 543.03L319.67 506.26L318.76 505.51L317.72 504.96L316.01 504.53L314.84 504.53L313.13 504.96L311.62 505.86L268.76 548.68L225.89 505.86L224.91 505.21L223.83 504.76L222.67 504.53L221.50 504.53L220.34 504.76L219.26 505.21L217.84 506.26L181.07 543.03L180.33 543.94L179.77 544.98L179.43 546.10L179.35 547.86L179.58 549.01L180.03 550.10L181.07 551.51Z" />
+          </g>
+          <g>
+            <path fill="#FFFFFF"
+              d="M517.66 246.04L515.48 244.07L513.11 242.31L510.59 240.80L507.92 239.54L505.15 238.55L502.30 237.83L499.38 237.40L496.44 237.26L493.50 237.40L490.59 237.83L487.74 238.55L484.96 239.54L482.30 240.80L479.78 242.31L477.41 244.07L475.23 246.04L473.25 248.23L471.50 250.59L469.99 253.12L468.73 255.78L467.74 258.55L467.02 261.41L466.59 264.32L466.44 267.26L466.59 270.20L467.02 273.11L467.74 275.97L468.73 278.74L469.99 281.40L471.50 283.92L473.25 286.29L475.23 288.47L477.41 290.45L479.78 292.20L482.30 293.72L484.96 294.97L487.74 295.97L490.59 296.68L493.50 297.11L496.44 297.26L499.38 297.11L502.30 296.68L505.15 295.97L507.92 294.97L510.59 293.72L513.11 292.20L515.48 290.45L517.66 288.47L519.63 286.29L521.39 283.92L522.90 281.40L524.16 278.74L525.15 275.97L525.87 273.11L526.30 270.20L526.44 267.26L526.30 264.32L525.87 261.41L525.15 258.55L524.16 255.78L522.90 253.12L521.39 250.59L519.63 248.23Z" />
+            <path fill="#FFFFFF"
+              d="M616.65 246.04L614.47 244.07L612.11 242.31L609.58 240.80L606.92 239.54L604.15 238.55L601.29 237.83L598.38 237.40L595.44 237.26L592.50 237.40L589.59 237.83L586.73 238.55L583.96 239.54L581.30 240.80L578.77 242.31L576.41 244.07L574.23 246.04L572.25 248.23L570.49 250.59L568.98 253.12L567.72 255.78L566.73 258.55L566.02 261.41L565.58 264.32L565.44 267.26L565.58 270.20L566.02 273.11L566.73 275.97L567.72 278.74L568.98 281.40L570.49 283.92L572.25 286.29L574.23 288.47L576.41 290.45L578.77 292.20L581.30 293.72L583.96 294.97L586.73 295.97L589.59 296.68L592.50 297.11L595.44 297.26L598.38 297.11L601.29 296.68L604.15 295.97L606.92 294.97L609.58 293.72L612.11 292.20L614.47 290.45L616.65 288.47L618.63 286.29L620.38 283.92L621.90 281.40L623.15 278.74L624.15 275.97L624.86 273.11L625.29 270.20L625.44 267.26L625.29 264.32L624.86 261.41L624.15 258.55L623.15 255.78L621.90 253.12L620.38 250.59L618.63 248.23Z" />
+            <path fill="#FFFFFF"
+              d="M616.65 345.04L614.47 343.06L612.11 341.31L609.58 339.80L606.92 338.54L604.15 337.54L601.29 336.83L598.38 336.40L595.44 336.25L592.50 336.40L589.59 336.83L586.73 337.54L583.96 338.54L581.30 339.80L578.77 341.31L576.41 343.06L574.23 345.04L572.25 347.22L570.49 349.59L568.98 352.11L567.72 354.77L566.73 357.54L566.02 360.40L565.58 363.31L565.44 366.25L565.58 369.19L566.02 372.11L566.73 374.96L567.72 377.73L568.98 380.39L570.49 382.92L572.25 385.28L574.23 387.47L576.41 389.44L578.77 391.20L581.30 392.71L583.96 393.97L586.73 394.96L589.59 395.68L592.50 396.11L595.44 396.25L598.38 396.11L601.29 395.68L604.15 394.96L606.92 393.97L609.58 392.71L612.11 391.20L614.47 389.44L616.65 387.47L618.63 385.28L620.38 382.92L621.90 380.39L623.15 377.73L624.15 374.96L624.86 372.11L625.29 369.19L625.44 366.25L625.29 363.31L624.86 360.40L624.15 357.54L623.15 354.77L621.90 352.11L620.38 349.59L618.63 347.22Z" />
+            <path fill="#FFFFFF"
+              d="M517.66 345.04L515.48 343.06L513.11 341.31L510.59 339.80L507.92 338.54L505.15 337.54L502.30 336.83L499.38 336.40L496.44 336.25L493.50 336.40L490.59 336.83L487.74 337.54L484.96 338.54L482.30 339.80L479.78 341.31L477.41 343.06L475.23 345.04L473.25 347.22L471.50 349.59L469.99 352.11L468.73 354.77L467.74 357.54L467.02 360.40L466.59 363.31L466.44 366.25L466.59 369.19L467.02 372.11L467.74 374.96L468.73 377.73L469.99 380.39L471.50 382.92L473.25 385.28L475.23 387.47L477.41 389.44L479.78 391.20L482.30 392.71L484.96 393.97L487.74 394.96L490.59 395.68L493.50 396.11L496.44 396.25L499.38 396.11L502.30 395.68L505.15 394.96L507.92 393.97L510.59 392.71L513.11 391.20L515.48 389.44L517.66 387.47L519.63 385.28L521.39 382.92L522.90 380.39L524.16 377.73L525.15 374.96L525.87 372.11L526.30 369.19L526.44 366.25L526.30 363.31L525.87 360.40L525.15 357.54L524.16 354.77L522.90 352.11L521.39 349.59L519.63 347.22Z" />
+          </g>
+        </svg>
+        <span><span class="q-letter">Quib</span>Space</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="nav-download" href="https://drive.google.com/file/d/1u73oMGY4nij3uVyM_BvWLPH4K0BQGjx9/view?usp=sharing" aria-label="Download QuibSpace (link coming soon)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download</span>
+        </a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-logo-wrap" id="heroLogoWrap">
+          <svg class="hero-logo hammer-hit" id="heroLogo" viewBox="-20.0 28.0 902.4 902.4" role="img"
+            aria-label="QuibSpace logo">
+            <g>
+              <path fill="#087F8C"
+                d="M489.37 503.43L455.43 537.37L451.21 542.03L448.36 545.78L445.00 551.08L442.18 556.69L439.92 562.55L439.00 565.56L437.92 570.14L437.17 574.79L436.86 577.92L436.69 582.63L436.76 585.77L437.17 590.46L437.63 593.57L438.60 598.18L439.44 601.21L440.43 604.19L442.18 608.56L443.52 611.40L445.79 615.53L448.36 619.48L450.23 622.00L453.27 625.61L455.43 627.88L676.05 848.50L679.50 851.71L683.18 854.65L688.40 858.14L692.53 860.41L696.81 862.37L701.23 864.01L705.75 865.33L711.91 866.55L718.16 867.17L722.87 867.23L727.58 866.94L732.25 866.30L738.37 864.93L742.86 863.50L747.24 861.75L751.47 859.69L755.54 857.32L760.68 853.70L764.28 850.67L766.56 848.50L800.50 814.56L803.71 811.11L807.57 806.16L810.93 800.85L813.10 796.67L815.50 790.86L816.93 786.37L817.69 783.33L818.30 780.25L818.94 775.58L819.23 770.87L819.17 766.16L818.76 761.47L818.30 758.36L817.69 755.28L816.49 750.73L815.50 747.74L813.75 743.37L812.41 740.53L810.14 736.40L807.57 732.45L805.70 729.93L803.71 727.50L800.50 724.05L579.88 503.43L576.43 500.22L571.48 496.36L566.17 493.00L561.99 490.83L557.66 488.97L551.70 487.00L545.57 485.63L540.90 484.99L534.63 484.69L529.92 484.86L525.24 485.38L519.08 486.60L513.07 488.43L507.26 490.83L503.08 493.00L497.78 496.36L492.82 500.22Z" />
+            </g>
+            <g>
+              <path fill="#63E3F2" d="M533.21 705.66L558.67 731.12L652.01 575.56L626.55 550.10Z" />
+              <path fill="#63E3F2" d="M584.12 756.58L609.58 782.03L702.92 626.47L677.46 601.01Z" />
+              <path fill="#63E3F2" d="M635.04 807.49L660.49 832.94L753.83 677.38L728.37 651.92Z" />
+            </g>
+            <g>
+              <path stroke="#63E3F2" stroke-width="26" stroke-linejoin="round" fill="#00A9C2"
+                d="M237.68 404.40L233.97 407.85L231.35 410.00L228.64 412.03L224.39 414.81L219.96 417.27L216.91 418.74L212.21 420.65L209.00 421.73L202.45 423.43L195.77 424.49L190.71 424.85L179.51 425.14L174.43 425.62L169.37 426.35L164.36 427.33L158.58 428.77L153.70 430.28L148.90 432.02L144.20 433.99L139.59 436.19L135.85 438.19L131.46 440.80L127.20 443.62L123.09 446.64L119.13 449.86L115.33 453.27L73.75 494.79L69.79 498.96L65.41 504.17L61.86 508.96L58.15 514.65L55.22 519.84L52.94 524.41L51.22 528.29L48.52 535.46L46.15 543.63L45.22 547.78L44.33 552.80L43.39 561.26L43.16 566.36L43.16 570.61L43.68 579.11L44.74 586.69L46.36 594.17L48.25 600.70L50.26 606.31L53.31 613.34L56.86 620.12L60.43 625.90L63.86 630.78L68.67 636.74L73.75 642.18L223.35 791.78L228.79 796.86L232.72 800.11L236.81 803.17L241.04 806.02L246.15 809.09L250.67 811.48L256.85 814.31L262.41 816.45L267.26 818.03L272.19 819.37L278.84 820.78L283.88 821.55L289.82 822.14L296.61 822.39L301.71 822.28L306.81 821.93L311.87 821.32L317.75 820.30L324.36 818.73L330.07 817.00L336.44 814.63L341.89 812.22L347.92 809.09L353.04 806.02L358.64 802.18L364.64 797.42L370.42 792.08L410.33 752.18L413.98 748.31L417.30 744.44L421.41 739.03L424.27 734.79L426.91 730.43L429.34 725.93L431.54 721.33L433.82 715.82L435.52 711.01L436.98 706.12L438.20 701.16L439.17 696.15L439.90 691.10L440.38 686.02L440.61 680.92L440.59 675.81L439.83 664.68L439.75 661.25L440.08 654.39L440.78 649.28L442.28 642.58L444.44 636.06L447.22 629.78L450.61 623.80L452.52 620.94L455.64 616.84L460.25 611.75L564.98 507.05L568.84 503.64L571.55 501.52L575.80 498.61L578.75 496.84L581.78 495.22L586.46 493.07L591.29 491.28L596.24 489.84L602.98 488.50L609.81 487.83L616.68 487.83L625.26 488.49L631.22 488.63L638.87 488.32L646.48 487.44L650.66 486.72L655.65 485.62L663.01 483.52L670.19 480.88L677.17 477.72L682.43 474.91L688.93 470.87L694.44 466.89L700.31 461.98L704.48 458.02L746.01 416.44L749.42 412.64L753.67 407.33L756.62 403.17L759.81 398.14L763.09 392.18L765.29 387.58L767.26 382.87L769.27 377.25L770.73 372.36L772.30 365.75L773.32 359.87L773.93 354.81L774.34 348.02L774.34 342.06L774.07 336.96L773.32 330.21L771.95 322.67L770.03 315.26L767.57 308.01L764.59 300.96L761.09 294.15L757.10 287.62L752.64 281.40L748.86 276.79L743.78 271.35L594.18 121.75L590.01 117.79L586.13 114.47L580.72 110.36L575.76 107.04L571.37 104.44L566.86 102.05L560.68 99.22L555.12 97.07L550.26 95.49L543.69 93.76L538.69 92.74L533.64 91.97L527.71 91.39L522.61 91.16L515.81 91.24L510.72 91.60L505.65 92.20L500.62 93.05L494.80 94.36L488.27 96.25L482.66 98.26L476.41 100.94L471.08 103.62L465.21 107.04L460.25 110.36L454.18 115.02L448.47 120.11L407.50 161.04L401.86 167.13L398.64 171.09L395.62 175.20L392.80 179.46L390.61 183.10L386.69 190.66L384.64 195.33L382.83 200.10L381.25 204.95L379.90 209.88L378.81 214.86L378.08 219.05L377.14 227.51L376.65 242.09L376.04 247.12L375.07 252.10L373.21 258.61L370.74 264.91L367.66 270.94L364.03 276.64L360.94 280.67L356.40 285.68Z" />
+            </g>
+            <g>
+              <path fill="#FFFFFF"
+                d="M223.49 593.94L181.07 636.37L180.33 637.28L179.77 638.31L179.43 639.44L179.32 640.61L179.43 641.78L179.77 642.91L180.33 643.94L181.07 644.85L217.84 681.62L218.75 682.37L219.79 682.92L221.50 683.35L223.26 683.26L224.91 682.67L225.89 682.02L268.76 639.21L311.18 681.62L312.09 682.37L313.13 682.92L314.25 683.26L315.42 683.38L316.59 683.26L317.72 682.92L318.76 682.37L319.67 681.62L356.44 644.85L357.18 643.94L357.74 642.91L358.16 641.20L358.16 640.02L357.74 638.31L356.83 636.80L314.02 593.94L356.44 551.51L357.18 550.61L357.74 549.57L358.08 548.44L358.19 547.27L358.08 546.10L357.74 544.98L357.18 543.94L356.44 543.03L319.67 506.26L318.76 505.51L317.72 504.96L316.01 504.53L314.84 504.53L313.13 504.96L311.62 505.86L268.76 548.68L225.89 505.86L224.91 505.21L223.83 504.76L222.67 504.53L221.50 504.53L220.34 504.76L219.26 505.21L217.84 506.26L181.07 543.03L180.33 543.94L179.77 544.98L179.43 546.10L179.35 547.86L179.58 549.01L180.03 550.10L181.07 551.51Z" />
+            </g>
+            <g>
+              <path fill="#FFFFFF"
+                d="M517.66 246.04L515.48 244.07L513.11 242.31L510.59 240.80L507.92 239.54L505.15 238.55L502.30 237.83L499.38 237.40L496.44 237.26L493.50 237.40L490.59 237.83L487.74 238.55L484.96 239.54L482.30 240.80L479.78 242.31L477.41 244.07L475.23 246.04L473.25 248.23L471.50 250.59L469.99 253.12L468.73 255.78L467.74 258.55L467.02 261.41L466.59 264.32L466.44 267.26L466.59 270.20L467.02 273.11L467.74 275.97L468.73 278.74L469.99 281.40L471.50 283.92L473.25 286.29L475.23 288.47L477.41 290.45L479.78 292.20L482.30 293.72L484.96 294.97L487.74 295.97L490.59 296.68L493.50 297.11L496.44 297.26L499.38 297.11L502.30 296.68L505.15 295.97L507.92 294.97L510.59 293.72L513.11 292.20L515.48 290.45L517.66 288.47L519.63 286.29L521.39 283.92L522.90 281.40L524.16 278.74L525.15 275.97L525.87 273.11L526.30 270.20L526.44 267.26L526.30 264.32L525.87 261.41L525.15 258.55L524.16 255.78L522.90 253.12L521.39 250.59L519.63 248.23Z" />
+              <path fill="#FFFFFF"
+                d="M616.65 246.04L614.47 244.07L612.11 242.31L609.58 240.80L606.92 239.54L604.15 238.55L601.29 237.83L598.38 237.40L595.44 237.26L592.50 237.40L589.59 237.83L586.73 238.55L583.96 239.54L581.30 240.80L578.77 242.31L576.41 244.07L574.23 246.04L572.25 248.23L570.49 250.59L568.98 253.12L567.72 255.78L566.73 258.55L566.02 261.41L565.58 264.32L565.44 267.26L565.58 270.20L566.02 273.11L566.73 275.97L567.72 278.74L568.98 281.40L570.49 283.92L572.25 286.29L574.23 288.47L576.41 290.45L578.77 292.20L581.30 293.72L583.96 294.97L586.73 295.97L589.59 296.68L592.50 297.11L595.44 297.26L598.38 297.11L601.29 296.68L604.15 295.97L606.92 294.97L609.58 293.72L612.11 292.20L614.47 290.45L616.65 288.47L618.63 286.29L620.38 283.92L621.90 281.40L623.15 278.74L624.15 275.97L624.86 273.11L625.29 270.20L625.44 267.26L625.29 264.32L624.86 261.41L624.15 258.55L623.15 255.78L621.90 253.12L620.38 250.59L618.63 248.23Z" />
+              <path fill="#FFFFFF"
+                d="M616.65 345.04L614.47 343.06L612.11 341.31L609.58 339.80L606.92 338.54L604.15 337.54L601.29 336.83L598.38 336.40L595.44 336.25L592.50 336.40L589.59 336.83L586.73 337.54L583.96 338.54L581.30 339.80L578.77 341.31L576.41 343.06L574.23 345.04L572.25 347.22L570.49 349.59L568.98 352.11L567.72 354.77L566.73 357.54L566.02 360.40L565.58 363.31L565.44 366.25L565.58 369.19L566.02 372.11L566.73 374.96L567.72 377.73L568.98 380.39L570.49 382.92L572.25 385.28L574.23 387.47L576.41 389.44L578.77 391.20L581.30 392.71L583.96 393.97L586.73 394.96L589.59 395.68L592.50 396.11L595.44 396.25L598.38 396.11L601.29 395.68L604.15 394.96L606.92 393.97L609.58 392.71L612.11 391.20L614.47 389.44L616.65 387.47L618.63 385.28L620.38 382.92L621.90 380.39L623.15 377.73L624.15 374.96L624.86 372.11L625.29 369.19L625.44 366.25L625.29 363.31L624.86 360.40L624.15 357.54L623.15 354.77L621.90 352.11L620.38 349.59L618.63 347.22Z" />
+              <path fill="#FFFFFF"
+                d="M517.66 345.04L515.48 343.06L513.11 341.31L510.59 339.80L507.92 338.54L505.15 337.54L502.30 336.83L499.38 336.40L496.44 336.25L493.50 336.40L490.59 336.83L487.74 337.54L484.96 338.54L482.30 339.80L479.78 341.31L477.41 343.06L475.23 345.04L473.25 347.22L471.50 349.59L469.99 352.11L468.73 354.77L467.74 357.54L467.02 360.40L466.59 363.31L466.44 366.25L466.59 369.19L467.02 372.11L467.74 374.96L468.73 377.73L469.99 380.39L471.50 382.92L473.25 385.28L475.23 387.47L477.41 389.44L479.78 391.20L482.30 392.71L484.96 393.97L487.74 394.96L490.59 395.68L493.50 396.11L496.44 396.25L499.38 396.11L502.30 395.68L505.15 394.96L507.92 393.97L510.59 392.71L513.11 391.20L515.48 389.44L517.66 387.47L519.63 385.28L521.39 382.92L522.90 380.39L524.16 377.73L525.15 374.96L525.87 372.11L526.30 369.19L526.44 366.25L526.30 363.31L525.87 360.40L525.15 357.54L524.16 354.77L522.90 352.11L521.39 349.59L519.63 347.22Z" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="eyebrow">One App &bull; Everyday Life</div>
+        <h1><span class="q-letter">Quib</span>Space: Tools &amp; Games</h1>
+        <p>Handy daily helpers and timeless casual games packed into one clean, easy-to-use space &mdash; so you
+          don&rsquo;t need ten separate apps.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/1u73oMGY4nij3uVyM_BvWLPH4K0BQGjx9/view?usp=sharing" aria-label="Download QuibSpace (link coming soon)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download</span>
+          </a>
+          <a class="btn btn-secondary" href="#tools">Explore Tools</a>
+          <a class="btn btn-secondary" href="#games">See the Games</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Why QuibSpace">
+      <div class="container">
+        <div class="highlights">
+          <div class="highlight-box">
+            <strong>Works offline first</strong>
+            <span>Your notes, checklists, Bible reading, and game progress stay right on your phone.</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Optional backup</strong>
+            <span>Sign in with Google anytime if you want to keep your stuff backed up across devices.</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Easy on the eyes</strong>
+            <span>Switch between light mode, dark mode, or follow your phone&rsquo;s automatic setting.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-header">
+          <h2>Everyday Tools</h2>
+          <p>Simple helpers for notes, weather, music practice, colors, directions, internet checks, scanning, reading,
+            and daily to-dos.</p>
+        </div>
+
+        <div class="grid">
+          <!-- Icons match lib/screens/tools/_tools_screen.dart (Material Rounded) -->
+          <article class="card">
+            <div class="card-top">
+              <h3>Cal<span class="q-letter">Q</span>Note</h3>
+              <span class="card-icon" aria-hidden="true" title="calculate_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.41-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.41zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z" />
+                </svg>
+              </span>
+            </div>
+            <p>Write notes and do quick math on the same page. Totals update automatically as you type.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Fore<span class="q-letter">Q</span>ast</h3>
+              <span class="card-icon" aria-hidden="true" title="cloud_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" />
+                </svg>
+              </span>
+            </div>
+            <p>Check the weather and forecast so you know whether to bring an umbrella or sunglasses.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Fre<span class="q-letter">Q</span>uency</h3>
+              <span class="card-icon" aria-hidden="true" title="graphic_eq_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M8 18c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v10c0 .55-.45 1-1 1zm4 4c-.55 0-1-.45-1-1V3c0-.55.45-1 1-1s1 .45 1 1v18c0 .55-.45 1-1 1zm-8-8c-.55 0-1-.45-1-1v-2c0-.55.45-1 1-1s1 .45 1 1v2c0 .55-.45 1-1 1zm12 4c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v10c0 .55-.45 1-1 1zm3-7v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z" />
+                </svg>
+              </span>
+            </div>
+            <p>A built-in instrument tuner and steady beat counter to help you practice music with ease.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="q-letter">Q</span>olor</h3>
+              <span class="card-icon" aria-hidden="true" title="color_lens_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                </svg>
+              </span>
+            </div>
+            <p>Pick, explore, and copy colors easily whenever you&rsquo;re planning an outfit, room, or project.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="q-letter">Q</span>ompass</h3>
+              <span class="card-icon" aria-hidden="true" title="explore_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19zM12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1 1.1-.49 1.1-1.1-.49-1.1-1.1-1.1z" />
+                </svg>
+              </span>
+            </div>
+            <p>Find north, south, east, or west quickly whenever you&rsquo;re traveling or exploring outdoors.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="q-letter">Q</span>onnection</h3>
+              <span class="card-icon" aria-hidden="true" title="wifi_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22.99 9C19.15 5.16 13.8 3.76 8.84 4.78l2.52 2.52c3.47-.17 6.99 1.05 9.63 3.7l2-2zm-4 4c-1.29-1.29-2.84-2.13-4.49-2.56l3.53 3.53.96-.97zM1 9l2 2c2.88-2.88 6.79-4.08 10.53-3.62l1.19-2.68C9.89 3.84 4.74 5.27 1 9zm4 4l2 2c1.38-1.38 3.19-2.06 5-2.06s3.62.68 5 2.06l2-2C15.14 9.14 8.87 9.14 5 13zm4 4l3 3 3-3c-1.65-1.66-4.34-1.66-6 0z" />
+                </svg>
+              </span>
+            </div>
+            <p>Test how fast your Wi-Fi or mobile data is using a clear, car-style speedometer dial.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3><span class="q-letter">Q</span>onvert</h3>
+              <span class="card-icon" aria-hidden="true" title="swap_horiz_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M6.14 11.86L3.35 14.65c-.2.2-.2.51 0 .71l2.79 2.79c.32.32.86.1.86-.35V16h6c.55 0 1-.45 1-1s-.45-1-1-1H7v-1.79c0-.45-.54-.67-.86-.35zm14.51-3.21l-2.79-2.79c-.32-.32-.86-.1-.86.35V8h-6c-.55 0-1 .45-1 1s.45 1 1 1h6v1.79c0 .45.54.67.86.35l2.79-2.79c.2-.19.2-.51 0-.7z" />
+                </svg>
+              </span>
+            </div>
+            <p>Convert everyday measurements and currencies in seconds &mdash; no confusing formulas required.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>S<span class="q-letter">Q</span>an</h3>
+              <span class="card-icon" aria-hidden="true" title="qr_code_scanner_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5zM21 7c-.55 0-1-.45-1-1V4h-2c-.55 0-1-.45-1-1s.45-1 1-1h3c.55 0 1 .45 1 1v3c0 .55-.45 1-1 1zm1 14v-3c0-.55-.45-1-1-1s-1 .45-1 1v2h-2c-.55 0-1 .45-1 1s.45 1 1 1h3c.55 0 1-.45 1-1zM3 22h3c.55 0 1-.45 1-1s-.45-1-1-1H4v-2c0-.55-.45-1-1-1s-1 .45-1 1v3c0 .55.45 1 1 1zM2 3v3c0 .55.45 1 1 1s1-.45 1-1V4h2c.55 0 1-.45 1-1s-.45-1-1-1H3c-.55 0-1 .45-1 1z" />
+                </svg>
+              </span>
+            </div>
+            <p>Scan QR codes and barcodes in a snap, or make your own to share links and info easily.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>S<span class="q-letter">Q</span>ripture</h3>
+              <span class="card-icon" aria-hidden="true" title="auto_stories_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M19 1l-5 5v11l5-4.5V1zM1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1V19c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V6c-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6zm22 13.5V6c-.6-.45-1.25-.75-2-1v13.5c1.1.35 1.7.35 2 1z" />
+                </svg>
+              </span>
+            </div>
+            <p>Read 141 Bible versions offline, with helpful study notes in the language you&rsquo;re reading &mdash;
+              including Cebuano and Tagalog.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Tas<span class="q-letter">Q</span></h3>
+              <span class="card-icon" aria-hidden="true" title="checklist_rounded">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 8c0-.55-.45-1-1-1h-7c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1zm0 8c0-.55-.45-1-1-1h-7c-.55 0-1 .45-1 1s.45 1 1 1h7c.55 0 1-.45 1-1zM5.54 11L2.71 8.17a.996.996 0 1 1 1.41-1.41l1.42 1.42 3.54-3.54a.996.996 0 1 1 1.41 1.41L5.54 11zm0 8l-2.83-2.83a.996.996 0 1 1 1.41-1.41l1.42 1.42 3.54-3.54a.996.996 0 1 1 1.41 1.41L5.54 19z" />
+                </svg>
+              </span>
+            </div>
+            <p>Keep simple to-do lists and shopping checklists so nothing important slips through the cracks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="container">
+        <div class="section-header">
+          <h2>Classic Games</h2>
+          <p>Quick, familiar games for waiting rooms, coffee breaks, or winding down at night &mdash; shown with the
+            exact live artwork from the app.</p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card">
+            <canvas class="game-preview" id="canvas-2048" width="300" height="300"
+              aria-label="2048 game preview"></canvas>
+            <div class="game-info">
+              <h3>2048</h3>
+              <p>Slide matching numbers together and combine them until you reach the 2048 tile.</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <canvas class="game-preview" id="canvas-flappy" width="300" height="300"
+              aria-label="Flappy Bird game preview"></canvas>
+            <div class="game-info">
+              <h3>Flappy Bird</h3>
+              <p>Tap to keep your little bird flying smoothly between the pipes and beat your best score.</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <canvas class="game-preview" id="canvas-solitaire" width="300" height="300"
+              aria-label="Solitaire game preview"></canvas>
+            <div class="game-info">
+              <h3>Solitaire</h3>
+              <p>The timeless card game for a quiet, relaxing round anytime you have a few spare minutes.</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <canvas class="game-preview" id="canvas-sudoku" width="300" height="300"
+              aria-label="Sudoku game preview"></canvas>
+            <div class="game-info">
+              <h3>Sudoku</h3>
+              <p>A calm number puzzle that gently keeps your mind sharp &mdash; no rush, just logic.</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <canvas class="game-preview" id="canvas-tictactoe" width="300" height="300"
+              aria-label="Tic-Tac-Toe game preview"></canvas>
+            <div class="game-info">
+              <h3>Tic-Tac-Toe</h3>
+              <p>The classic X-and-O showdown. Fast, simple, and fun for quick friendly matches.</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <canvas class="game-preview" id="canvas-trex" width="300" height="300"
+              aria-label="T-Rex Runner game preview"></canvas>
+            <div class="game-info">
+              <h3>T-Rex Runner</h3>
+              <p>Jump over obstacles and keep running as the pace picks up. Easy to learn, hard to put down.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <h2>Questions or ideas?</h2>
+            <p>QuibSpace is built and maintained by Kim Quibral. Feel free to send an email or message through WhatsApp.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:kimquibral2000@gmail.com?subject=QuibSpace%20Feedback"><svg class="contact-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 6v12c0 1.1-.9 2-2 2h-2V9.8l-6 4.5-6-4.5V20H4c-1.1 0-2-.9-2-2V6c0-1.66 1.89-2.6 3.2-1.6L12 9.5l6.8-5.1C20.11 3.4 22 4.34 22 6z"/><path fill="#34A853" d="M18 20h2c1.1 0 2-.9 2-2V6c0-.88-.56-1.62-1.35-1.89L18 6.1V20z"/><path fill="#FBBC05" d="M18 20V9.8l-6 4.5V9.5l6.8-5.1c.68-.51 1.54-.48 2.16-.03L18 6.6V20z" opacity="0"/><path fill="#EA4335" d="M12 14.3l6-4.5V6.1L12 10.6 6 6.1v3.7l6 4.5z"/><path fill="#C5221F" d="M2 6c0-.88.56-1.62 1.35-1.89L6 6.1v3.7L2 6.8V6z"/><path fill="#FBBC05" d="M22 6c0-.88-.56-1.62-1.35-1.89L18 6.1v3.7l4-3V6z"/></svg><span>kimquibral2000@gmail.com</span></a>
+            <a class="btn btn-secondary" href="https://wa.me/639700236631" target="_blank"
+              rel="noopener noreferrer"><svg class="contact-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/><path fill="#FFFFFF" d="M17.5 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>+639700236631</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> <span class="q-letter">Quib</span>Space: Tools &amp; Games &middot; Made by Kim
+        Quibral</p>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Scroll to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      const FONT = "'Blinker', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const sunPath =
+        '<circle cx="12" cy="12" r="5"/>' +
+        '<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+      const moonPath =
+        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+      function prepCanvas(id) {
+        const canvas = document.getElementById(id);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = 300;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function alphaBlend(hex, alpha, baseHex) {
+        const f = (h) => [
+          parseInt(h.slice(1, 3), 16),
+          parseInt(h.slice(3, 5), 16),
+          parseInt(h.slice(5, 7), 16),
+        ];
+        const a = f(hex), b = f(baseHex);
+        const r = Math.round(a[0] * alpha + b[0] * (1 - alpha));
+        const g = Math.round(a[1] * alpha + b[1] * (1 - alpha));
+        const bl = Math.round(a[2] * alpha + b[2] * (1 - alpha));
+        return `rgb(${r},${g},${bl})`;
+      }
+
+      // 1. 2048 Preview (matches Game2048PreviewPainter & Game2048Palette)
+      function draw2048(isDark) {
+        const ctx = prepCanvas('canvas-2048');
+        const values = [2, 4, 8, 16, 0, 2, 32, 64, 4, 0, 128, 256, 2, 8, 512, 1024];
+        const paletteDark = {
+          2: ['#152E35', '#EAF8FA', '#2A6D78'],
+          4: ['#1A3E47', '#EAF8FA', '#2A6D78'],
+          8: ['#175560', '#63E3F2', '#63E3F2'],
+          16: ['#156D7B', '#FFFFFF', '#18D8F0'],
+          32: ['#12899B', '#FFFFFF', '#18D8F0'],
+          64: ['#0EA7BD', '#06252B', '#18D8F0'],
+          128: ['#18D8F0', '#06252B', '#FFFFFF'],
+          256: ['#42E6D7', '#06252B', '#FFFFFF'],
+          512: ['#70F5C2', '#06252B', '#FFFFFF'],
+          1024: ['#FFC857', '#1E1603', '#FFFFFF'],
+        };
+        const paletteLight = {
+          2: ['#E7F6F8', '#15343A', '#A7CDD3'],
+          4: ['#C8F3F7', '#15343A', '#A7CDD3'],
+          8: ['#9BE6EE', '#15343A', '#087F8C'],
+          16: ['#63D1DE', '#15343A', '#087F8C'],
+          32: ['#2BB5C7', '#FFFFFF', '#087F8C'],
+          64: ['#087F8C', '#FFFFFF', '#15343A'],
+          128: ['#0096A8', '#FFFFFF', '#15343A'],
+          256: ['#148A72', '#FFFFFF', '#15343A'],
+          512: ['#267A46', '#FFFFFF', '#15343A'],
+          1024: ['#B37800', '#FFFFFF', '#15343A'],
+        };
+
+        ctx.fillStyle = isDark ? '#071013' : '#F4FAFB';
+        ctx.fillRect(0, 0, 300, 300);
+
+        const margin = 14, boardSize = 272, pad = 10, spacing = 8;
+        const tile = (boardSize - pad * 2 - spacing * 3) / 4;
+
+        roundRect(ctx, margin, margin, boardSize, boardSize, 5);
+        ctx.fillStyle = isDark ? '#102126' : '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = isDark ? 1.4 : 1.2;
+        ctx.strokeStyle = isDark ? '#2A6D78' : '#A7CDD3';
+        ctx.stroke();
+
+        for (let i = 0; i < 16; i++) {
+          const left = margin + pad + (i % 4) * (tile + spacing);
+          const top = margin + pad + Math.floor(i / 4) * (tile + spacing);
+          const value = values[i];
+          roundRect(ctx, left, top, tile, tile, 5);
+          if (value === 0) {
+            ctx.fillStyle = isDark ? 'rgba(7, 16, 19, 0.65)' : '#F4FAFB';
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = isDark ? 'rgba(42, 109, 120, 0.45)' : 'rgba(167, 205, 211, 0.55)';
+            ctx.stroke();
+          } else {
+            const [bg, fg, bd] = (isDark ? paletteDark : paletteLight)[value];
+            ctx.fillStyle = bg;
+            ctx.fill();
+            ctx.lineWidth = value >= 128 ? 1.5 : 1;
+            ctx.strokeStyle = bd;
+            ctx.stroke();
+
+            const digits = String(value).length;
+            const scale = digits <= 2 ? 0.44 : digits === 3 ? 0.36 : 0.29;
+            ctx.font = `800 ${tile * scale}px ${FONT}`;
+            ctx.fillStyle = fg;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(value), left + tile / 2, top + tile / 2 + 1);
+          }
+        }
+      }
+
+      // 2. Flappy Bird Preview (matches FlappyBirdPreviewPainter zoom 7x)
+      function drawFlappy(isDark) {
+        const ctx = prepCanvas('canvas-flappy');
+        const kWorldH = 640, kBirdXFrac = 0.3, kBirdR = 15;
+        const birdY = 185, birdVy = -100, wing = 0.4, cloudOffset = 130;
+        const size = 300;
+        const scale = size / kWorldH;
+        const worldW = size / scale;
+        const birdX = size * kBirdXFrac;
+        const birdScreenY = birdY * scale;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, size, size);
+        ctx.clip();
+        ctx.translate(size / 2, size / 2);
+        ctx.scale(7, 7);
+        ctx.translate(-birdX, -birdScreenY);
+        ctx.scale(scale, scale);
+
+        // Sky
+        ctx.fillStyle = isDark ? '#0B1A1F' : '#C8F3F7';
+        ctx.fillRect(0, 0, worldW, kWorldH);
+
+        // Clouds
+        const wrap = (v, m) => ((v % m) + m) % m;
+        const clouds = [[0.08, 90, 1.0], [0.45, 170, 0.7], [0.78, 60, 0.85]];
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.55)';
+        const loopW = worldW + 160;
+        for (const [frac, y, s] of clouds) {
+          const x = wrap(frac * loopW - cloudOffset, loopW) - 80;
+          ctx.beginPath();
+          ctx.arc(x, y, 16 * s, 0, Math.PI * 2);
+          ctx.arc(x + 18 * s, y - 8 * s, 20 * s, 0, Math.PI * 2);
+          ctx.arc(x + 40 * s, y, 15 * s, 0, Math.PI * 2);
+          ctx.fill();
+          roundRect(ctx, x - 6 * s, y, 58 * s, 16 * s, 8 * s);
+          ctx.fill();
+        }
+
+        // Bird
+        const bx = worldW * kBirdXFrac;
+        const angle = Math.max(-0.45, Math.min(1.2, birdVy / 700));
+        ctx.save();
+        ctx.translate(bx, birdY);
+        ctx.rotate(angle);
+
+        const birdCol = isDark ? '#FFC857' : '#FFB300';
+        const birdEdge = isDark ? '#B8860B' : '#B36B00';
+        const beakCol = isDark ? '#FF7A7A' : '#B33A3A';
+
+        // Body
+        ctx.beginPath();
+        ctx.arc(0, 0, kBirdR, 0, Math.PI * 2);
+        ctx.fillStyle = birdCol;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = birdEdge;
+        ctx.stroke();
+
+        // Wing
+        ctx.save();
+        ctx.translate(-5, 3);
+        ctx.rotate(wing);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 7.5, 4.5, 0, 0, Math.PI * 2);
+        ctx.fillStyle = birdEdge;
+        ctx.fill();
+        ctx.restore();
+
+        // Beak
+        ctx.beginPath();
+        ctx.moveTo(kBirdR - 2, -2);
+        ctx.quadraticCurveTo(kBirdR + 7.5, -0.5, kBirdR + 8.5, 2);
+        ctx.quadraticCurveTo(kBirdR + 7.5, 4.5, kBirdR - 2, 6);
+        ctx.quadraticCurveTo(kBirdR - 3.5, 2, kBirdR - 2, -2);
+        ctx.closePath();
+        ctx.fillStyle = beakCol;
+        ctx.fill();
+
+        // Eye
+        ctx.beginPath();
+        ctx.arc(6, -5, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(7.5, -5, 2, 0, Math.PI * 2);
+        ctx.fillStyle = '#15343A';
+        ctx.fill();
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      // 3. Solitaire Preview (matches SolitairePreviewPainter)
+      function drawSolitaire(isDark) {
+        const ctx = prepCanvas('canvas-solitaire');
+        ctx.fillStyle = isDark ? '#071013' : '#F4FAFB';
+        ctx.fillRect(0, 0, 300, 300);
+
+        const w = 118, h = w * 1.42, pad = 6;
+        const pivotX = 150, pivotY = 225;
+
+        function drawCard(angle, rank, suit, isRed) {
+          const bg = isDark ? '#F1F5F9' : '#FFFFFF';
+          const suitColor = isRed ? '#B33A3A' : '#15343A';
+
+          ctx.save();
+          ctx.translate(pivotX, pivotY);
+          ctx.rotate(angle);
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.28)';
+          ctx.shadowBlur = 6;
+          ctx.shadowOffsetY = 2;
+          roundRect(ctx, -w / 2, -h, w, h, 6);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.restore();
+
+          roundRect(ctx, -w / 2, -h, w, h, 6);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = isDark ? 'rgba(0,0,0,0.35)' : '#A7CDD3';
+          ctx.stroke();
+
+          ctx.fillStyle = suitColor;
+          ctx.font = `800 ${Math.round(w * 0.24)}px ${FONT}`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillText(rank, -w / 2 + pad + 2, -h + pad);
+
+          const sym = suit === 'spades' ? '♠' : suit === 'diamonds' ? '♦' : '♥';
+          ctx.font = `700 ${Math.round(w * 0.22)}px ${FONT}`;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'top';
+          ctx.fillText(sym, w / 2 - pad - 1, -h + pad + 1);
+
+          ctx.font = `700 ${Math.round(w * 0.46)}px ${FONT}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.globalAlpha = 0.92;
+          ctx.fillText(sym, 0, -h * 0.39);
+          ctx.globalAlpha = 1;
+
+          ctx.restore();
+        }
+
+        drawCard(-0.32, 'K', 'spades', false);
+        drawCard(0.32, 'Q', 'diamonds', true);
+        drawCard(0, 'A', 'hearts', true);
+      }
+
+      // 4. Sudoku Preview (matches SudokuPreviewPainter)
+      function drawSudoku(isDark) {
+        const ctx = prepCanvas('canvas-sudoku');
+        const givens = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
+        const entered = { 2: 4, 3: 6, 10: 7, 11: 2 };
+        const selected = 10;
+
+        const p = isDark ? {
+          bg: '#071013', cell: '#183238', primary: '#18D8F0',
+          border: '#2A6D78', fgPrimary: '#EAF8FA', fgSecondary: '#A9C3C7',
+        } : {
+          bg: '#F4FAFB', cell: '#FFFFFF', primary: '#087F8C',
+          border: '#A7CDD3', fgPrimary: '#15343A', fgSecondary: '#557078',
+        };
+
+        const valAt = (i) => {
+          const g = givens.charCodeAt(i) - 0x30;
+          return g !== 0 ? g : (entered[i] || 0);
+        };
+        const sameUnit = (a, b) => {
+          const ra = Math.floor(a / 9), ca = a % 9;
+          const rb = Math.floor(b / 9), cb = b % 9;
+          return ra === rb || ca === cb || (Math.floor(ra / 3) === Math.floor(rb / 3) && Math.floor(ca / 3) === Math.floor(cb / 3));
+        };
+
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, 300, 300);
+
+        const margin = 12, board = 276, cell = board / 9;
+        ctx.save();
+        ctx.translate(margin, margin);
+        roundRect(ctx, 0, 0, board, board, 5);
+        ctx.clip();
+
+        const selValue = valAt(selected);
+        for (let i = 0; i < 81; i++) {
+          const r = Math.floor(i / 9), c = i % 9;
+          const value = valAt(i);
+          const isGiven = givens.charCodeAt(i) !== 0x30;
+          const isSelected = i === selected;
+          const isRelated = !isSelected && sameUnit(selected, i);
+          const isSame = selValue !== 0 && value === selValue && !isSelected;
+
+          let bg = p.cell;
+          if (isRelated) bg = alphaBlend(p.primary, 0.07, bg);
+          if (isSame) bg = alphaBlend(p.primary, 0.18, bg);
+          if (isSelected) bg = alphaBlend(p.primary, 0.28, bg);
+
+          ctx.fillStyle = bg;
+          ctx.fillRect(c * cell, r * cell, cell, cell);
+
+          if (value !== 0) {
+            ctx.font = `${isGiven ? 800 : 600} ${cell * 0.56}px ${FONT}`;
+            ctx.fillStyle = isGiven ? p.fgPrimary : p.primary;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(value), c * cell + cell / 2, r * cell + cell / 2 + 1);
+          }
+        }
+
+        // Thin lines
+        ctx.strokeStyle = p.border;
+        ctx.lineWidth = 1;
+        for (let k = 1; k < 9; k++) {
+          if (k % 3 === 0) continue;
+          ctx.beginPath();
+          ctx.moveTo(k * cell, 0); ctx.lineTo(k * cell, board);
+          ctx.moveTo(0, k * cell); ctx.lineTo(board, k * cell);
+          ctx.stroke();
+        }
+        // Thick lines
+        ctx.strokeStyle = p.fgSecondary;
+        ctx.lineWidth = 2;
+        for (let k = 0; k <= 9; k += 3) {
+          ctx.beginPath();
+          ctx.moveTo(k * cell, 0); ctx.lineTo(k * cell, board);
+          ctx.moveTo(0, k * cell); ctx.lineTo(board, k * cell);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      // 5. Tic-Tac-Toe Preview (matches TicTacToePreviewPainter)
+      function drawTicTacToe(isDark) {
+        const ctx = prepCanvas('canvas-tictactoe');
+        const p = isDark ? {
+          bg: '#071013', surface: '#102126', cell: '#183238',
+          border: '#2A6D78', primary: '#18D8F0', error: '#FF7A7A',
+        } : {
+          bg: '#F4FAFB', surface: '#FFFFFF', cell: '#FFFFFF',
+          border: '#A7CDD3', primary: '#087F8C', error: '#B33A3A',
+        };
+
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, 300, 300);
+
+        const gap = 10, pad = 12;
+        const cell = Math.floor((264 - pad * 2 - gap * 2) / 3);
+        const boardSize = cell * 3 + gap * 2 + pad * 2;
+        const origin = (300 - boardSize) / 2;
+        const marks = ['X', 'O', null, null, 'X', 'O', null, null, 'X'];
+        const winLine = [0, 4, 8];
+
+        ctx.save();
+        ctx.translate(origin, origin);
+        roundRect(ctx, 0, 0, boardSize, boardSize, 5);
+        ctx.fillStyle = p.surface;
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = p.border;
+        ctx.stroke();
+
+        ctx.translate(pad, pad);
+        for (let i = 0; i < 9; i++) {
+          const left = (i % 3) * (cell + gap);
+          const top = Math.floor(i / 3) * (cell + gap);
+          const isWin = winLine.includes(i);
+
+          roundRect(ctx, left, top, cell, cell, 5);
+          ctx.fillStyle = isWin ? alphaBlend(p.primary, 0.14, p.cell) : p.cell;
+          ctx.fill();
+          ctx.lineWidth = isWin ? 2 : 1;
+          ctx.strokeStyle = isWin ? p.primary : p.border;
+          ctx.stroke();
+
+          const mark = marks[i];
+          if (mark === 'X') {
+            const m = cell * 0.24;
+            ctx.beginPath();
+            ctx.moveTo(left + m, top + m);
+            ctx.lineTo(left + cell - m, top + cell - m);
+            ctx.moveTo(left + cell - m, top + m);
+            ctx.lineTo(left + m, top + cell - m);
+            ctx.strokeStyle = p.primary;
+            ctx.lineWidth = cell * 0.09;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          } else if (mark === 'O') {
+            ctx.beginPath();
+            ctx.arc(left + cell / 2, top + cell / 2, cell * 0.26, 0, Math.PI * 2);
+            ctx.strokeStyle = p.error;
+            ctx.lineWidth = cell * 0.09;
+            ctx.stroke();
+          }
+        }
+
+        // Winning diagonal line
+        ctx.beginPath();
+        ctx.moveTo(cell / 2, cell / 2);
+        ctx.lineTo(cell * 2.5 + gap * 2, cell * 2.5 + gap * 2);
+        ctx.strokeStyle = p.primary;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // 6. T-Rex Runner Preview (matches TRexRunnerPreviewPainter & TRexRunnerPainter)
+      function drawTRex(isDark) {
+        const ctx = prepCanvas('canvas-trex');
+        const p = isDark ? {
+          sky: '#0B1A1F', fgPrimary: '#EAF8FA', fgSecondary: '#A9C3C7',
+          cactus: '#63D58B', bird: '#FFC857',
+        } : {
+          sky: '#C8F3F7', fgPrimary: '#15343A', fgSecondary: '#557078',
+          cactus: '#267A46', bird: '#946200',
+        };
+        const worldW = 600, worldH = 300, groundY = 240, dinoX = 50, dinoH = 48;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, 300, 300);
+        ctx.clip();
+        ctx.translate(-20, -30);
+
+        // Sky
+        ctx.fillStyle = p.sky;
+        ctx.fillRect(0, 0, worldW, worldH);
+
+        // Cloud
+        const wrap = (v, m) => ((v % m) + m) % m;
+        const loopW = worldW + 120;
+        const clouds = [[0.1, 40, 1.0], [0.5, 85, 0.7], [0.82, 30, 0.85]];
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.55)';
+        for (const [frac, y, s] of clouds) {
+          const x = wrap(frac * loopW + 10, loopW) - 60;
+          ctx.beginPath();
+          ctx.arc(x, y, 10 * s, 0, Math.PI * 2);
+          ctx.arc(x + 13 * s, y - 6 * s, 13 * s, 0, Math.PI * 2);
+          ctx.arc(x + 28 * s, y, 10 * s, 0, Math.PI * 2);
+          ctx.fill();
+          roundRect(ctx, x - 4 * s, y, 42 * s, 10 * s, 5 * s);
+          ctx.fill();
+        }
+
+        // Ground line + bumps
+        ctx.strokeStyle = p.fgSecondary;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(worldW, groundY);
+        ctx.stroke();
+
+        const bumps = [[20, 10, 4], [70, 18, 8], [130, 8, 3], [190, 15, 6], [250, 9, 4], [300, 20, 10]];
+        ctx.fillStyle = p.fgSecondary;
+        ctx.globalAlpha = 0.6;
+        for (const [bx, by, bw] of bumps) {
+          ctx.fillRect(bx, groundY + by, bw, 2);
+        }
+        ctx.globalAlpha = 1;
+
+        // Double large cactus at x=150, h=50
+        ctx.fillStyle = p.cactus;
+        const unitW = 22, h = 50, top = groundY - h;
+        for (let i = 0; i < 2; i++) {
+          const left = 150 + i * (unitW + 4);
+          const trunkW = unitW * 0.4;
+          const trunkX = left + (unitW - trunkW) / 2;
+          roundRect(ctx, trunkX, top, trunkW, h, trunkW / 2);
+          ctx.fill();
+          const armY = top + h * 0.45;
+          ctx.fillRect(left, armY, trunkX - left + 1, 4);
+          roundRect(ctx, left, armY - h * 0.22, 4, h * 0.22 + 4, 2);
+          ctx.fill();
+          const armY2 = top + h * 0.3;
+          ctx.fillRect(trunkX + trunkW - 1, armY2, left + unitW - trunkX - trunkW + 1, 4);
+          roundRect(ctx, left + unitW - 4, armY2 - h * 0.2, 4, h * 0.2 + 4, 2);
+          ctx.fill();
+        }
+
+        // Flying bird at x=240, bottom=42, h=28
+        const bx = 240, by = groundY - 42 - 28;
+        ctx.fillStyle = p.bird;
+        ctx.beginPath();
+        ctx.ellipse(bx + 25, by + 15, 15, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(bx + 9, by + 14, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(bx + 4, by + 11); ctx.lineTo(bx - 6, by + 15); ctx.lineTo(bx + 4, by + 18); ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(bx + 38, by + 12); ctx.lineTo(bx + 46, by + 10); ctx.lineTo(bx + 46, by + 20); ctx.lineTo(bx + 38, by + 18); ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(bx + 16, by + 11); ctx.lineTo(bx + 32, by + 11); ctx.lineTo(bx + 30, by + 1); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = p.sky;
+        ctx.beginPath();
+        ctx.arc(bx + 9, by + 12, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pixel-art Dino
+        const dt = groundY - dinoH;
+        const px = (x, y, w, hh) => ctx.fillRect(dinoX + x, y, w, hh);
+        ctx.fillStyle = p.fgPrimary;
+        px(22, dt, 20, 2);
+        px(20, dt + 2, 24, 10);
+        px(20, dt + 12, 14, 2);
+        px(20, dt + 14, 20, 4);
+        px(18, dt + 18, 14, 6);
+        px(14, dt + 24, 18, 12);
+        px(16, dt + 36, 14, 2);
+        px(10, dt + 26, 4, 10);
+        px(6, dt + 24, 4, 10);
+        px(2, dt + 20, 4, 10);
+        px(0, dt + 16, 2, 10);
+        px(32, dt + 22, 6, 2);
+        px(36, dt + 24, 2, 4);
+        px(16, dt + 38, 4, 10);
+        px(16, dt + 46, 6, 2);
+        px(24, dt + 38, 4, 10);
+        px(24, dt + 46, 6, 2);
+        ctx.fillStyle = p.sky;
+        ctx.fillRect(dinoX + 26 - 1.75, dt + 5 - 1.75, 3.5, 3.5);
+
+        ctx.restore();
+      }
+
+      function renderGames(theme) {
+        const isDark = theme === 'dark';
+        draw2048(isDark);
+        drawFlappy(isDark);
+        drawSolitaire(isDark);
+        drawSudoku(isDark);
+        drawTicTacToe(isDark);
+        drawTRex(isDark);
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          label.textContent = 'Light';
+          icon.innerHTML = sunPath;
+          toggle.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          label.textContent = 'Dark';
+          icon.innerHTML = moonPath;
+          toggle.setAttribute('aria-label', 'Switch to dark mode');
+        }
+        renderGames(theme);
+      }
+
+      const savedTheme = localStorage.getItem('quibspace-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      toggle.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('quibspace-theme', next);
+        applyTheme(next);
+      });
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 320) {
+          scrollTopBtn.classList.add('visible');
+        } else {
+          scrollTopBtn.classList.remove('visible');
+        }
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — QuibSpace: Tools &amp; Games (Beta)</title>
+  <meta name="description" content="Privacy Policy for QuibSpace: Tools & Games (Beta)." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #087F8C;
+      --on-primary: #FFFFFF;
+      --primary-container: #C8F3F7;
+      --secondary: #4F767C;
+      --tertiary: #00A9C2;
+      --bg: #F4FAFB;
+      --fg: #15343A;
+      --fg-muted: #557078;
+      --surface: #FFFFFF;
+      --surface-elevated: #F8FCFC;
+      --border: #A7CDD3;
+      --q-accent: #087F8C;
+      --shadow: 0 10px 30px rgba(8, 127, 140, 0.08);
+      --radius: 18px;
+      --font-sans: 'Blinker', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --primary: #18D8F0;
+      --on-primary: #06252B;
+      --primary-container: #174F58;
+      --secondary: #63E3F2;
+      --tertiary: #70F5C2;
+      --bg: #071013;
+      --fg: #EAF8FA;
+      --fg-muted: #A9C3C7;
+      --surface: #102126;
+      --surface-elevated: #183238;
+      --border: #2A6D78;
+      --q-accent: #18D8F0;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    section[id],
+    h2[id] {
+      scroll-margin-top: 84px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(820px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    .nav-container {
+      width: min(1040px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .q-letter {
+      color: var(--q-accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--fg-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-back:hover {
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    main {
+      padding: 3rem 0 2rem;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border-radius: calc(var(--radius) + 2px);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--fg);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    html[data-theme="dark"] .badge {
+      color: var(--primary);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .meta {
+      color: var(--fg-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin: 1.75rem 0 0.55rem;
+      color: var(--fg);
+    }
+
+    p {
+      color: var(--fg-muted);
+      font-size: 1.01rem;
+      margin-bottom: 0.75rem;
+    }
+
+    ul {
+      margin: 0.4rem 0 0.95rem 1.35rem;
+      color: var(--fg-muted);
+      font-size: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    strong {
+      color: var(--fg);
+    }
+
+    a.inline-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    a.inline-link:hover {
+      border-bottom-color: var(--primary);
+    }
+
+    .notice {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+      color: var(--fg-muted);
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+      text-align: center;
+      color: var(--fg-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .footer-links a {
+      color: var(--fg-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .scroll-top {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 30;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .scroll-top svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      body,
+      .theme-toggle,
+      .scroll-top {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-container nav">
+      <a class="brand" href="index.html" aria-label="QuibSpace home">
+        <svg viewBox="-20.0 28.0 902.4 902.4" aria-hidden="true">
+          <g>
+            <path fill="#087F8C"
+              d="M489.37 503.43L455.43 537.37L451.21 542.03L448.36 545.78L445.00 551.08L442.18 556.69L439.92 562.55L439.00 565.56L437.92 570.14L437.17 574.79L436.86 577.92L436.69 582.63L436.76 585.77L437.17 590.46L437.63 593.57L438.60 598.18L439.44 601.21L440.43 604.19L442.18 608.56L443.52 611.40L445.79 615.53L448.36 619.48L450.23 622.00L453.27 625.61L455.43 627.88L676.05 848.50L679.50 851.71L683.18 854.65L688.40 858.14L692.53 860.41L696.81 862.37L701.23 864.01L705.75 865.33L711.91 866.55L718.16 867.17L722.87 867.23L727.58 866.94L732.25 866.30L738.37 864.93L742.86 863.50L747.24 861.75L751.47 859.69L755.54 857.32L760.68 853.70L764.28 850.67L766.56 848.50L800.50 814.56L803.71 811.11L807.57 806.16L810.93 800.85L813.10 796.67L815.50 790.86L816.93 786.37L817.69 783.33L818.30 780.25L818.94 775.58L819.23 770.87L819.17 766.16L818.76 761.47L818.30 758.36L817.69 755.28L816.49 750.73L815.50 747.74L813.75 743.37L812.41 740.53L810.14 736.40L807.57 732.45L805.70 729.93L803.71 727.50L800.50 724.05L579.88 503.43L576.43 500.22L571.48 496.36L566.17 493.00L561.99 490.83L557.66 488.97L551.70 487.00L545.57 485.63L540.90 484.99L534.63 484.69L529.92 484.86L525.24 485.38L519.08 486.60L513.07 488.43L507.26 490.83L503.08 493.00L497.78 496.36L492.82 500.22Z" />
+          </g>
+          <g>
+            <path fill="#63E3F2" d="M533.21 705.66L558.67 731.12L652.01 575.56L626.55 550.10Z" />
+            <path fill="#63E3F2" d="M584.12 756.58L609.58 782.03L702.92 626.47L677.46 601.01Z" />
+            <path fill="#63E3F2" d="M635.04 807.49L660.49 832.94L753.83 677.38L728.37 651.92Z" />
+          </g>
+          <g>
+            <path stroke="#63E3F2" stroke-width="26" stroke-linejoin="round" fill="#00A9C2"
+              d="M237.68 404.40L233.97 407.85L231.35 410.00L228.64 412.03L224.39 414.81L219.96 417.27L216.91 418.74L212.21 420.65L209.00 421.73L202.45 423.43L195.77 424.49L190.71 424.85L179.51 425.14L174.43 425.62L169.37 426.35L164.36 427.33L158.58 428.77L153.70 430.28L148.90 432.02L144.20 433.99L139.59 436.19L135.85 438.19L131.46 440.80L127.20 443.62L123.09 446.64L119.13 449.86L115.33 453.27L73.75 494.79L69.79 498.96L65.41 504.17L61.86 508.96L58.15 514.65L55.22 519.84L52.94 524.41L51.22 528.29L48.52 535.46L46.15 543.63L45.22 547.78L44.33 552.80L43.39 561.26L43.16 566.36L43.16 570.61L43.68 579.11L44.74 586.69L46.36 594.17L48.25 600.70L50.26 606.31L53.31 613.34L56.86 620.12L60.43 625.90L63.86 630.78L68.67 636.74L73.75 642.18L223.35 791.78L228.79 796.86L232.72 800.11L236.81 803.17L241.04 806.02L246.15 809.09L250.67 811.48L256.85 814.31L262.41 816.45L267.26 818.03L272.19 819.37L278.84 820.78L283.88 821.55L289.82 822.14L296.61 822.39L301.71 822.28L306.81 821.93L311.87 821.32L317.75 820.30L324.36 818.73L330.07 817.00L336.44 814.63L341.89 812.22L347.92 809.09L353.04 806.02L358.64 802.18L364.64 797.42L370.42 792.08L410.33 752.18L413.98 748.31L417.30 744.44L421.41 739.03L424.27 734.79L426.91 730.43L429.34 725.93L431.54 721.33L433.82 715.82L435.52 711.01L436.98 706.12L438.20 701.16L439.17 696.15L439.90 691.10L440.38 686.02L440.61 680.92L440.59 675.81L439.83 664.68L439.75 661.25L440.08 654.39L440.78 649.28L442.28 642.58L444.44 636.06L447.22 629.78L450.61 623.80L452.52 620.94L455.64 616.84L460.25 611.75L564.98 507.05L568.84 503.64L571.55 501.52L575.80 498.61L578.75 496.84L581.78 495.22L586.46 493.07L591.29 491.28L596.24 489.84L602.98 488.50L609.81 487.83L616.68 487.83L625.26 488.49L631.22 488.63L638.87 488.32L646.48 487.44L650.66 486.72L655.65 485.62L663.01 483.52L670.19 480.88L677.17 477.72L682.43 474.91L688.93 470.87L694.44 466.89L700.31 461.98L704.48 458.02L746.01 416.44L749.42 412.64L753.67 407.33L756.62 403.17L759.81 398.14L763.09 392.18L765.29 387.58L767.26 382.87L769.27 377.25L770.73 372.36L772.30 365.75L773.32 359.87L773.93 354.81L774.34 348.02L774.34 342.06L774.07 336.96L773.32 330.21L771.95 322.67L770.03 315.26L767.57 308.01L764.59 300.96L761.09 294.15L757.10 287.62L752.64 281.40L748.86 276.79L743.78 271.35L594.18 121.75L590.01 117.79L586.13 114.47L580.72 110.36L575.76 107.04L571.37 104.44L566.86 102.05L560.68 99.22L555.12 97.07L550.26 95.49L543.69 93.76L538.69 92.74L533.64 91.97L527.71 91.39L522.61 91.16L515.81 91.24L510.72 91.60L505.65 92.20L500.62 93.05L494.80 94.36L488.27 96.25L482.66 98.26L476.41 100.94L471.08 103.62L465.21 107.04L460.25 110.36L454.18 115.02L448.47 120.11L407.50 161.04L401.86 167.13L398.64 171.09L395.62 175.20L392.80 179.46L390.61 183.10L386.69 190.66L384.64 195.33L382.83 200.10L381.25 204.95L379.90 209.88L378.81 214.86L378.08 219.05L377.14 227.51L376.65 242.09L376.04 247.12L375.07 252.10L373.21 258.61L370.74 264.91L367.66 270.94L364.03 276.64L360.94 280.67L356.40 285.68Z" />
+          </g>
+          <g>
+            <path fill="#FFFFFF"
+              d="M223.49 593.94L181.07 636.37L180.33 637.28L179.77 638.31L179.43 639.44L179.32 640.61L179.43 641.78L179.77 642.91L180.33 643.94L181.07 644.85L217.84 681.62L218.75 682.37L219.79 682.92L221.50 683.35L223.26 683.26L224.91 682.67L225.89 682.02L268.76 639.21L311.18 681.62L312.09 682.37L313.13 682.92L314.25 683.26L315.42 683.38L316.59 683.26L317.72 682.92L318.76 682.37L319.67 681.62L356.44 644.85L357.18 643.94L357.74 642.91L358.16 641.20L358.16 640.02L357.74 638.31L356.83 636.80L314.02 593.94L356.44 551.51L357.18 550.61L357.74 549.57L358.08 548.44L358.19 547.27L358.08 546.10L357.74 544.98L357.18 543.94L356.44 543.03L319.67 506.26L318.76 505.51L317.72 504.96L316.01 504.53L314.84 504.53L313.13 504.96L311.62 505.86L268.76 548.68L225.89 505.86L224.91 505.21L223.83 504.76L222.67 504.53L221.50 504.53L220.34 504.76L219.26 505.21L217.84 506.26L181.07 543.03L180.33 543.94L179.77 544.98L179.43 546.10L179.35 547.86L179.58 549.01L180.03 550.10L181.07 551.51Z" />
+          </g>
+          <g>
+            <path fill="#FFFFFF"
+              d="M517.66 246.04L515.48 244.07L513.11 242.31L510.59 240.80L507.92 239.54L505.15 238.55L502.30 237.83L499.38 237.40L496.44 237.26L493.50 237.40L490.59 237.83L487.74 238.55L484.96 239.54L482.30 240.80L479.78 242.31L477.41 244.07L475.23 246.04L473.25 248.23L471.50 250.59L469.99 253.12L468.73 255.78L467.74 258.55L467.02 261.41L466.59 264.32L466.44 267.26L466.59 270.20L467.02 273.11L467.74 275.97L468.73 278.74L469.99 281.40L471.50 283.92L473.25 286.29L475.23 288.47L477.41 290.45L479.78 292.20L482.30 293.72L484.96 294.97L487.74 295.97L490.59 296.68L493.50 297.11L496.44 297.26L499.38 297.11L502.30 296.68L505.15 295.97L507.92 294.97L510.59 293.72L513.11 292.20L515.48 290.45L517.66 288.47L519.63 286.29L521.39 283.92L522.90 281.40L524.16 278.74L525.15 275.97L525.87 273.11L526.30 270.20L526.44 267.26L526.30 264.32L525.87 261.41L525.15 258.55L524.16 255.78L522.90 253.12L521.39 250.59L519.63 248.23Z" />
+            <path fill="#FFFFFF"
+              d="M616.65 246.04L614.47 244.07L612.11 242.31L609.58 240.80L606.92 239.54L604.15 238.55L601.29 237.83L598.38 237.40L595.44 237.26L592.50 237.40L589.59 237.83L586.73 238.55L583.96 239.54L581.30 240.80L578.77 242.31L576.41 244.07L574.23 246.04L572.25 248.23L570.49 250.59L568.98 253.12L567.72 255.78L566.73 258.55L566.02 261.41L565.58 264.32L565.44 267.26L565.58 270.20L566.02 273.11L566.73 275.97L567.72 278.74L568.98 281.40L570.49 283.92L572.25 286.29L574.23 288.47L576.41 290.45L578.77 292.20L581.30 293.72L583.96 294.97L586.73 295.97L589.59 296.68L592.50 297.11L595.44 297.26L598.38 297.11L601.29 296.68L604.15 295.97L606.92 294.97L609.58 293.72L612.11 292.20L614.47 290.45L616.65 288.47L618.63 286.29L620.38 283.92L621.90 281.40L623.15 278.74L624.15 275.97L624.86 273.11L625.29 270.20L625.44 267.26L625.29 264.32L624.86 261.41L624.15 258.55L623.15 255.78L621.90 253.12L620.38 250.59L618.63 248.23Z" />
+            <path fill="#FFFFFF"
+              d="M616.65 345.04L614.47 343.06L612.11 341.31L609.58 339.80L606.92 338.54L604.15 337.54L601.29 336.83L598.38 336.40L595.44 336.25L592.50 336.40L589.59 336.83L586.73 337.54L583.96 338.54L581.30 339.80L578.77 341.31L576.41 343.06L574.23 345.04L572.25 347.22L570.49 349.59L568.98 352.11L567.72 354.77L566.73 357.54L566.02 360.40L565.58 363.31L565.44 366.25L565.58 369.19L566.02 372.11L566.73 374.96L567.72 377.73L568.98 380.39L570.49 382.92L572.25 385.28L574.23 387.47L576.41 389.44L578.77 391.20L581.30 392.71L583.96 393.97L586.73 394.96L589.59 395.68L592.50 396.11L595.44 396.25L598.38 396.11L601.29 395.68L604.15 394.96L606.92 393.97L609.58 392.71L612.11 391.20L614.47 389.44L616.65 387.47L618.63 385.28L620.38 382.92L621.90 380.39L623.15 377.73L624.15 374.96L624.86 372.11L625.29 369.19L625.44 366.25L625.29 363.31L624.86 360.40L624.15 357.54L623.15 354.77L621.90 352.11L620.38 349.59L618.63 347.22Z" />
+            <path fill="#FFFFFF"
+              d="M517.66 345.04L515.48 343.06L513.11 341.31L510.59 339.80L507.92 338.54L505.15 337.54L502.30 336.83L499.38 336.40L496.44 336.25L493.50 336.40L490.59 336.83L487.74 337.54L484.96 338.54L482.30 339.80L479.78 341.31L477.41 343.06L475.23 345.04L473.25 347.22L471.50 349.59L469.99 352.11L468.73 354.77L467.74 357.54L467.02 360.40L466.59 363.31L466.44 366.25L466.59 369.19L467.02 372.11L467.74 374.96L468.73 377.73L469.99 380.39L471.50 382.92L473.25 385.28L475.23 387.47L477.41 389.44L479.78 391.20L482.30 392.71L484.96 393.97L487.74 394.96L490.59 395.68L493.50 396.11L496.44 396.25L499.38 396.11L502.30 395.68L505.15 394.96L507.92 393.97L510.59 392.71L513.11 391.20L515.48 389.44L517.66 387.47L519.63 385.28L521.39 382.92L522.90 380.39L524.16 377.73L525.15 374.96L525.87 372.11L526.30 369.19L526.44 366.25L526.30 363.31L525.87 360.40L525.15 357.54L524.16 354.77L522.90 352.11L521.39 349.59L519.63 347.22Z" />
+          </g>
+        </svg>
+        <span><span class="q-letter">Quib</span>Space</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-back" href="index.html">Back to Home</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="doc-card">
+        <div class="badge">Beta Version</div>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Last updated: January 1, 2027 &middot; Independent Developer: Kim Quibral</p>
+
+        <div class="notice">
+          <strong>Beta Notice:</strong> QuibSpace: Tools &amp; Games is currently in an early <strong>beta</strong>
+          stage and is maintained by an independent developer without formal business registration or commercial
+          licenses at this time. Features and this policy may change as the app develops.
+        </div>
+
+        <p>Your privacy matters. This Privacy Policy explains, in plain language, what information QuibSpace: Tools
+          &amp; Games (&ldquo;QuibSpace&rdquo;, &ldquo;the app&rdquo;) uses, how it is stored, and what choices you
+          have.</p>
+
+        <h2>1. Data Stored on Your Device</h2>
+        <p>QuibSpace is built to work <strong>offline first</strong>. Most of your content stays strictly on your phone
+          or tablet, including:</p>
+        <ul>
+          <li>Notes and calculations created in <strong>CalQNote</strong></li>
+          <li>To-do lists and checklist items in <strong>TasQ</strong></li>
+          <li>Bible reading preferences and bookmarks in <strong>SQripture</strong></li>
+          <li>Saved game progress and high scores</li>
+          <li>App theme and display preferences</li>
+        </ul>
+        <p><strong>SQripture AI Insight</strong> runs completely offline on your device. Your Bible verses and reading
+          activity are not sent to any external AI service.</p>
+
+        <h2>2. Optional Google Sign-In &amp; Cloud Sync</h2>
+        <p>Signing in is optional. If you choose to connect a Google account (for backup and cloud sync when enabled),
+          QuibSpace may process:</p>
+        <ul>
+          <li>Basic account details provided by Google: your name, email address, profile photo URL, and Google account
+            identifier</li>
+          <li>Synced app data such as your notes, tasks, game saves, and theme preference</li>
+        </ul>
+        <p>This information is used solely to sign you in and keep your backed-up data in sync between your devices. We
+          do not sell, rent, or trade your personal information.</p>
+
+        <h2>3. Device Permissions</h2>
+        <p>Certain tools request device permissions only when you use those specific features:</p>
+        <ul>
+          <li><strong>Location</strong> &mdash; used by <strong>ForeQast</strong> to check local weather</li>
+          <li><strong>Camera / Photos</strong> &mdash; used by <strong>SQan</strong> to scan QR codes and barcodes</li>
+          <li><strong>Microphone</strong> &mdash; used by <strong>FreQuency</strong> to detect pitch for instrument
+            tuning (audio is processed on-device)</li>
+          <li><strong>Motion / Compass Sensors</strong> &mdash; used by <strong>Qompass</strong> to show direction</li>
+          <li><strong>Internet / Network Status</strong> &mdash; used by <strong>Qonnection</strong> to test connection
+            speed, by <strong>ForeQast</strong> for weather updates, and for optional cloud sync</li>
+        </ul>
+        <p>You can deny or revoke any permission at any time in your device&rsquo;s system settings. Other tools and
+          games will keep working normally.</p>
+
+        <h2>4. Advertising</h2>
+        <p>The free beta version may display banner or rewarded ads powered by <strong>Google Mobile Ads</strong>.
+          Google and its partners may collect device identifiers or usage data according to their own privacy policies
+          and applicable regional consent rules. Where required, QuibSpace provides a privacy options choice inside
+          Settings to manage your ad preferences.</p>
+
+        <h2>5. Temporary Beta Hosting &amp; Security</h2>
+        <p>During the beta phase, the website and optional sync backend may be hosted on temporary free-tier
+          infrastructure (such as InfinityFree). While reasonable care is taken to protect synced data, no online
+          service can guarantee 100% security. Please avoid storing highly sensitive personal, financial, or
+          confidential records in the app during beta.</p>
+
+        <h2>6. Children&rsquo;s Privacy</h2>
+        <p>QuibSpace is not specifically designed to collect personal information from children under 13. If you believe
+          a child has submitted personal data through an optional sign-in, please contact us so it can be removed.</p>
+
+        <h2>7. Your Choices &amp; Data Deletion</h2>
+        <ul>
+          <li><strong>Local data:</strong> You can delete notes, tasks, or uninstall the app to remove data stored on
+            your device.</li>
+          <li><strong>Account &amp; synced data:</strong> You can sign out anytime from the <strong>Account</strong>
+            screen. To request deletion of your synced cloud account data, send an email to the address below.</li>
+        </ul>
+
+        <h2>8. Updates to This Policy</h2>
+        <p>Because QuibSpace is actively evolving during beta, this Privacy Policy may be updated from time to time. The
+          &ldquo;Last updated&rdquo; date at the top of this page will change whenever updates are posted.</p>
+
+        <h2>9. Contact</h2>
+        <p>If you have questions about your privacy or want to request deletion of synced account data, contact
+          <strong>Kim Quibral</strong>:</p>
+        <ul>
+          <li>Email: <a class="inline-link"
+              href="mailto:kimquibral2000@gmail.com?subject=QuibSpace%20Privacy%20Question">kimquibral2000@gmail.com</a>
+          </li>
+          <li>WhatsApp: <strong>+639700236631</strong></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> <span class="q-letter">Quib</span>Space: Tools &amp; Games (Beta) &middot; Made
+        by Kim Quibral</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="Scroll to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const sunPath =
+        '<circle cx="12" cy="12" r="5"/>' +
+        '<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+      const moonPath =
+        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          label.textContent = 'Light';
+          icon.innerHTML = sunPath;
+          toggle.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          label.textContent = 'Dark';
+          icon.innerHTML = moonPath;
+          toggle.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('quibspace-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      toggle.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('quibspace-theme', next);
+        applyTheme(next);
+      });
+
+      window.addEventListener('scroll', function () {
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 260);
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+
+</html>
